@@ -70,14 +70,21 @@ def get_version():
 
 
 setup(
-    name="tpu_inference",
+    # The distribution is vllm-jax-core. The source is in vllm_jax;
+    # tpu_inference is a one-file package that forwards the former name to it.
+    name="vllm-jax-core",
     version=get_version(),
-    description="",
+    description="TPU backend for vLLM",
     long_description=open("README.md").read() if hasattr(
         open("README.md"), "read") else "",
     long_description_content_type="text/markdown",
-    author="tpu_inference Contributors",
-    packages=find_packages(),
+    author="vLLM JAX Contributors",
+    url="https://github.com/vllm-project/vllm-jax",
+    project_urls={
+        "Documentation": "https://docs.vllm.ai/projects/tpu",
+        "Source": "https://github.com/vllm-project/vllm-jax",
+    },
+    packages=find_packages(exclude=("packaging*", )),
     python_requires=">=3.10",
     install_requires=get_requirements(),
     include_package_data=True,
@@ -94,7 +101,7 @@ setup(
     ],
     entry_points={
         "vllm.general_plugins": [
-            "register_layers = tpu_inference.layers.vllm:register_layers",
+            "register_layers = vllm_jax.layers.vllm:register_layers",
         ],
     },
 )
